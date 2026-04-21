@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Smile Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins;}
+
+body{
+  background:linear-gradient(135deg,#e8f7ff,#ffffff);
+  color:#222;
+}
+
+/* NAV */
+header{
+  position:fixed;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  padding:20px 10%;
+  background:rgba(255,255,255,0.6);
+  backdrop-filter:blur(15px);
+  z-index:1000;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 10%;
+}
+
+.hero h1{
+  font-size:55px;
+  line-height:1.2;
+}
+
+.hero span{
+  color:#0077ff;
+}
+
+.btn{
+  display:inline-block;
+  margin-top:25px;
+  padding:15px 35px;
+  background:linear-gradient(45deg,#00bcd4,#0077ff);
+  color:white;
+  border-radius:30px;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.1);
+}
+
+/* SECTIONS */
+.section{
+  padding:80px 10%;
+  text-align:center;
+}
+
+.cards{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.card{
+  background:rgba(255,255,255,0.5);
+  backdrop-filter:blur(20px);
+  margin:15px;
+  padding:30px;
+  border-radius:20px;
+  width:260px;
+  transition:0.4s;
+}
+
+.card:hover{
+  transform:translateY(-15px) scale(1.05);
+  box-shadow:0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* BEFORE AFTER */
+.before{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+}
+
+.before img{
+  width:320px;
+  border-radius:20px;
+}
+
+/* TESTIMONIAL */
+.testimonial{
+  background:#0077ff;
+  color:white;
+  padding:60px;
+  border-radius:20px;
+  margin-top:40px;
+}
+
+/* FORM */
+input,textarea{
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  border-radius:10px;
+  border:none;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  background:#0077ff;
+  color:white;
+  border:none;
+  border-radius:25px;
+}
+
+/* WHATSAPP */
+.whatsapp{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25D366;
+  color:white;
+  padding:15px;
+  border-radius:50%;
+  font-size:22px;
+  text-decoration:none;
+}
+
+/* ANIMATION */
+.fade{
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s;
+}
+
+.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(max-width:768px){
+  .hero{flex-direction:column;text-align:center;}
+  .before{flex-direction:column;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>EliteSmile</h2>
+</header>
+
+<section class="hero fade">
+  <div>
+    <h1>Crafting <span>Perfect Smiles</span> With Precision</h1>
+    <p>Trusted by 10,000+ patients for world-class dental care</p>
+    <a href="#" class="btn">Book Free Consultation</a>
+  </div>
+  <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5" width="420">
+</section>
+
+<section class="section fade">
+  <h2>Our Premium Services</h2>
+  <div class="cards">
+    <div class="card">Smile Design</div>
+    <div class="card">Dental Implants</div>
+    <div class="card">Laser Treatment</div>
+  </div>
+</section>
+
+<section class="section fade">
+  <h2>Before & After Transformation</h2>
+  <div class="before">
+    <img src="https://images.unsplash.com/photo-1606813902546-3a74d1d1c9aa">
+    <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe">
+  </div>
+</section>
+
+<section class="section fade">
+  <h2>What Our Patients Say</h2>
+  <div class="testimonial">
+    <p>"Absolutely life-changing experience! My smile has never looked better."</p>
+    <h4>- Happy Patient</h4>
+  </div>
+</section>
+
+<section class="section fade">
+  <h2>Book Your Visit</h2>
+  <input placeholder="Your Name">
+  <input placeholder="Phone Number">
+  <textarea placeholder="Your Message"></textarea>
+  <button onclick="alert('Demo Only 🚀')">Submit</button>
+</section>
+
+<a href="#" class="whatsapp">💬</a>
+
+<script>
+const faders=document.querySelectorAll('.fade');
+window.addEventListener('scroll',()=>{
+  faders.forEach(el=>{
+    if(el.getBoundingClientRect().top < window.innerHeight-100){
+      el.classList.add('show');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
